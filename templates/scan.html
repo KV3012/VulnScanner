@@ -1,0 +1,633 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00ff41" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4" stroke="#00d4ff" stroke-width="2.5"></path>
+            </svg>
+            <span>VulnScanner<span class="accent">Pro</span></span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="/scan" class="nav-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>New Scan</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="nav-item" onclick="openLogoutModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            
+            <div class="top-bar-right">
+                <button class="icon-btn" onclick="showToast('Notifications: No new alerts', 'info')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="badge">0</span>
+                </button>
+                <button class="icon-btn" onclick="showToast('Settings panel coming soon', 'info')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.17 15a1.65 1.65 0 0 0-1.51-1H2a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.17 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.17a1.65 1.65 0 0 0 1-1.51V2a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H22a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+                <div class="user-dropdown">
+                    <div class="user-avatar" onclick="toggleUserDropdown()">
+                        <span id="user-initial">A</span>
+                    </div>
+                    <div class="dropdown-menu" id="user-dropdown-menu">
+                        <div class="dropdown-header">
+                            <strong id="dropdown-email">agent@security.lab</strong>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" onclick="openLogoutModal()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Scan Page Content -->
+        <div class="page-content">
+            <div class="page-header">
+                <h1>Vulnerability Scanner</h1>
+                <p>Enter a target URL to perform a comprehensive security assessment</p>
+            </div>
+            
+            <!-- Scan Input Card -->
+            <div class="scan-input-card">
+                <div class="scan-input-group">
+                    <div class="input-wrap scan-input-wrap">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="scan-url" placeholder="https://example.com or example.com" 
+                               value="">
+                    </div>
+                    <button class="btn btn-primary btn-scan" id="scan-btn" onclick="startScan()">
+                        <span class="btn-text">Start Scan</span>
+                        <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <div class="scan-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="check-headers" checked>
+                        <span class="checkmark"></span>
+                        Security Headers
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="check-directories" checked>
+                        <span class="checkmark"></span>
+                        Open Directories
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="check-ssl" checked>
+                        <span class="checkmark"></span>
+                        SSL/TLS
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="check-methods" checked>
+                        <span class="checkmark"></span>
+                        HTTP Methods
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="check-cookies" checked>
+                        <span class="checkmark"></span>
+                        Cookie Security
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Terminal / Logger -->
+            <div class="terminal" id="scan-terminal" style="display:none;">
+                <div class="terminal-header">
+                    <span class="terminal-title">Security Console</span>
+                    <div class="terminal-controls">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div class="terminal-body" id="terminal-output"></div>
+            </div>
+            
+            <!-- Results Section -->
+            <div id="results-section" style="display:none;">
+                <!-- Score Card -->
+                <div class="score-card">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="score-track" cx="50" cy="50" r="45"/>
+                            <circle class="score-progress" id="score-circle" cx="50" cy="50" r="45"/>
+                        </svg>
+                        <div class="score-value" id="score-display">0</div>
+                    </div>
+                    <div class="score-info">
+                        <h2 id="risk-level">Risk Assessment</h2>
+                        <p id="risk-desc">Complete the scan to see results</p>
+                        <div class="score-breakdown">
+                            <div class="breakdown-item">
+                                <span class="dot critical"></span>
+                                <span>Critical: <strong id="count-critical">0</strong></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="dot high"></span>
+                                <span>High: <strong id="count-high">0</strong></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="dot medium"></span>
+                                <span>Medium: <strong id="count-medium">0</strong></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="dot low"></span>
+                                <span>Low: <strong id="count-low">0</strong></span>
+                            </div>
+                        </div>
+                        <div class="score-actions">
+                            <button class="btn btn-sm btn-primary" onclick="exportReport('json')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Export JSON
+                            </button>
+                            <button class="btn btn-sm btn-secondary" onclick="exportReport('csv')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Export CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Server Info -->
+                <div class="result-card" id="server-info-card">
+                    <h3 class="result-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                        </svg>
+                        Server Information
+                    </h3>
+                    <div class="server-info-grid" id="server-info-content"></div>
+                </div>
+                
+                <!-- SSL Info -->
+                <div class="result-card" id="ssl-info-card" style="display:none;">
+                    <h3 class="result-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00ff41" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        SSL/TLS Certificate
+                    </h3>
+                    <div class="ssl-info-grid" id="ssl-info-content"></div>
+                </div>
+                
+                <!-- Security Headers Results -->
+                <div class="result-card">
+                    <h3 class="result-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00ff41" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        Security Headers Analysis
+                    </h3>
+                    <div class="headers-table-wrap">
+                        <table class="data-table" id="headers-table">
+                            <thead>
+                                <tr>
+                                    <th>Header</th>
+                                    <th>Status</th>
+                                    <th>Current Value</th>
+                                    <th>Severity</th>
+                                    <th>Recommendation</th>
+                                </tr>
+                            </thead>
+                            <tbody id="headers-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Directory Scan Results -->
+                <div class="result-card">
+                    <h3 class="result-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffaa00" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        Exposed Paths & Open Directories
+                    </h3>
+                    <div class="directories-grid" id="directories-content"></div>
+                </div>
+                
+                <!-- HTTP Methods -->
+                <div class="result-card">
+                    <h3 class="result-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6600" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        HTTP Methods Analysis
+                    </h3>
+                    <div class="methods-grid" id="methods-content"></div>
+                </div>
+                
+                <!-- Cookie Security -->
+                <div class="result-card" id="cookies-card" style="display:none;">
+                    <h3 class="result-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff0040" stroke-width="2">
+                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                        Cookie Security Issues
+                    </h3>
+                    <div class="cookies-list" id="cookies-content"></div>
+                </div>
+                
+                <!-- Recommendations -->
+                <div class="result-card">
+                    <h3 class="result-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        Actionable Recommendations
+                    </h3>
+                    <div class="recommendations-list" id="recommendations-content"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentScanData = null;
+
+const user = JSON.parse(localStorage.getItem('vuln_user') || '{}');
+if (user.email) {
+    document.getElementById('user-initial').textContent = user.email[0].toUpperCase();
+    document.getElementById('dropdown-email').textContent = user.email;
+}
+
+// Load last scan target if available
+const lastTarget = localStorage.getItem('vuln_last_scan_target');
+if (lastTarget) {
+    document.getElementById('scan-url').value = lastTarget;
+    localStorage.removeItem('vuln_last_scan_target');
+}
+
+function toggleUserDropdown() {
+    document.getElementById('user-dropdown-menu').classList.toggle('show');
+}
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.user-dropdown')) {
+        document.getElementById('user-dropdown-menu').classList.remove('show');
+    }
+});
+
+function logToTerminal(message, type = 'info') {
+    const terminal = document.getElementById('terminal-output');
+    const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+    const color = type === 'error' ? '#ff0040' : type === 'success' ? '#00ff41' : type === 'warn' ? '#ffaa00' : '#00d4ff';
+    const line = document.createElement('div');
+    line.className = 'terminal-line';
+    line.innerHTML = `<span style="color:#8b949e">[${timestamp}]</span> <span style="color:${color}">${message}</span>`;
+    terminal.appendChild(line);
+    terminal.scrollTop = terminal.scrollHeight;
+}
+
+async function startScan() {
+    const urlInput = document.getElementById('scan-url');
+    const url = urlInput.value.trim();
+    
+    if (!url) {
+        showToast('Please enter a target URL', 'error');
+        return;
+    }
+    
+    const btn = document.getElementById('scan-btn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+    
+    // Show terminal
+    document.getElementById('scan-terminal').style.display = 'block';
+    document.getElementById('terminal-output').innerHTML = '';
+    document.getElementById('results-section').style.display = 'none';
+    
+    logToTerminal('Initializing security scanner...', 'info');
+    logToTerminal(`Target: ${url}`, 'info');
+    logToTerminal('Resolving target...', 'info');
+    
+    try {
+        const response = await fetch('/api/scan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            logToTerminal('Scan completed successfully!', 'success');
+            currentScanData = data;
+            displayResults(data);
+            
+            // Save to history
+            const history = JSON.parse(localStorage.getItem('vuln_history') || '[]');
+            history.push(data);
+            localStorage.setItem('vuln_history', JSON.stringify(history));
+            
+            showToast('Scan completed successfully', 'success');
+        } else {
+            logToTerminal(`Error: ${data.error}`, 'error');
+            showToast(data.error || 'Scan failed', 'error');
+        }
+    } catch (err) {
+        logToTerminal(`Connection error: ${err.message}`, 'error');
+        showToast('Connection error. Is the server running?', 'error');
+    } finally {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+    }
+}
+
+function displayResults(data) {
+    document.getElementById('results-section').style.display = 'block';
+    
+    // Animate score
+    const score = data.score;
+    const circle = document.getElementById('score-circle');
+    const circumference = 2 * Math.PI * 45;
+    const offset = circumference - (score / 100) * circumference;
+    
+    circle.style.strokeDasharray = circumference;
+    circle.style.strokeDashoffset = circumference;
+    circle.style.stroke = data.risk_color;
+    
+    setTimeout(() => {
+        circle.style.strokeDashoffset = offset;
+    }, 100);
+    
+    // Animate score number
+    let currentScore = 0;
+    const scoreInterval = setInterval(() => {
+        currentScore += Math.ceil((score - currentScore) / 8);
+        if (currentScore >= score) {
+            currentScore = score;
+            clearInterval(scoreInterval);
+        }
+        document.getElementById('score-display').textContent = currentScore;
+        document.getElementById('score-display').style.color = data.risk_color;
+    }, 50);
+    
+    document.getElementById('risk-level').textContent = `${data.risk_level} Risk`;
+    document.getElementById('risk-level').style.color = data.risk_color;
+    document.getElementById('risk-desc').textContent = 
+        data.risk_level === 'Low' ? 'Your application shows good security posture.' :
+        data.risk_level === 'Medium' ? 'Several issues detected that should be addressed.' :
+        data.risk_level === 'High' ? 'Significant security gaps found. Immediate action recommended.' :
+        'Critical vulnerabilities detected. Urgent remediation required.';
+    
+    document.getElementById('count-critical').textContent = data.summary.critical;
+    document.getElementById('count-high').textContent = data.summary.high;
+    document.getElementById('count-medium').textContent = data.summary.medium;
+    document.getElementById('count-low').textContent = data.summary.low;
+    
+    // Server info
+    const serverContent = document.getElementById('server-info-content');
+    serverContent.innerHTML = `
+        <div class="info-item">
+            <span class="info-label">Target</span>
+            <code class="info-value">${data.target}</code>
+        </div>
+        <div class="info-item">
+            <span class="info-label">HTTP Status</span>
+            <span class="info-value">${data.status_code || 'N/A'}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Server Header</span>
+            <code class="info-value">${data.server_info.server_header || 'Not disclosed'}</code>
+        </div>
+        <div class="info-item">
+            <span class="info-label">X-Powered-By</span>
+            <code class="info-value">${data.server_info.x_powered_by || 'Not disclosed'}</code>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Info Leakage</span>
+            <span class="info-value ${data.server_info.info_leakage ? 'text-danger' : 'text-success'}">
+                ${data.server_info.info_leakage ? 'Detected' : 'None'}
+            </span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Scan Time</span>
+            <span class="info-value">${new Date(data.scan_time).toLocaleString()}</span>
+        </div>
+    `;
+    
+    // SSL info
+    if (data.ssl) {
+        const sslCard = document.getElementById('ssl-info-card');
+        sslCard.style.display = 'block';
+        const sslContent = document.getElementById('ssl-info-content');
+        if (data.ssl.valid) {
+            sslContent.innerHTML = `
+                <div class="info-item">
+                    <span class="info-label">Certificate Valid</span>
+                    <span class="info-value text-success">Yes</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">TLS Version</span>
+                    <code class="info-value">${data.ssl.version || 'Unknown'}</code>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Cipher Suite</span>
+                    <code class="info-value">${data.ssl.cipher || 'Unknown'}</code>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Issuer</span>
+                    <span class="info-value">${data.ssl.issuer || 'Unknown'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Subject</span>
+                    <span class="info-value">${data.ssl.subject || 'Unknown'}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Expires In</span>
+                    <span class="info-value ${data.ssl.days_until_expiry < 30 ? 'text-danger' : data.ssl.days_until_expiry < 90 ? 'text-warn' : 'text-success'}">
+                        ${data.ssl.days_until_expiry !== null ? data.ssl.days_until_expiry + ' days' : 'Unknown'}
+                    </span>
+                </div>
+            `;
+        } else {
+            sslContent.innerHTML = `
+                <div class="info-item full-width">
+                    <span class="info-label">SSL Certificate Issue</span>
+                    <span class="info-value text-danger">${data.ssl.error || 'Invalid certificate'}</span>
+                </div>
+            `;
+        }
+    } else {
+        document.getElementById('ssl-info-card').style.display = 'none';
+    }
+    
+    // Headers table
+    const headersTbody = document.getElementById('headers-tbody');
+    headersTbody.innerHTML = data.headers.map(h => {
+        const statusClass = h.status === 'Pass' ? 'status-pass' : h.status === 'Warning' ? 'status-warn' : 'status-fail';
+        const severityClass = h.severity.toLowerCase();
+        return `<tr>
+            <td><code>${h.header}</code></td>
+            <td><span class="status-badge ${statusClass}">${h.status}</span></td>
+            <td><code class="header-value">${h.value || '—'}</code></td>
+            <td><span class="severity-badge ${severityClass}">${h.severity}</span></td>
+            <td>${h.recommendation}</td>
+        </tr>`;
+    }).join('');
+    
+    // Directories
+    const dirContent = document.getElementById('directories-content');
+    const accessible = data.directories.filter(d => d.accessible);
+    if (accessible.length > 0) {
+        dirContent.innerHTML = accessible.map(d => `
+            <div class="dir-item ${d.severity.toLowerCase()}">
+                <div class="dir-path">
+                    <span class="dir-status-icon">${d.is_directory_listing ? '&#128194;' : '&#128196;'}</span>
+                    <code>${d.path}</code>
+                </div>
+                <div class="dir-meta">
+                    <span class="severity-badge ${d.severity.toLowerCase()}">${d.severity}</span>
+                    <span class="dir-size">${d.content_length} bytes</span>
+                </div>
+            </div>
+        `).join('');
+    } else {
+        dirContent.innerHTML = '<p class="empty-message">No exposed paths detected. Good!</p>';
+    }
+    
+    // HTTP Methods
+    const methodsContent = document.getElementById('methods-content');
+    methodsContent.innerHTML = data.http_methods.map(m => `
+        <div class="method-item ${m.dangerous ? 'dangerous' : m.allowed ? 'allowed' : 'blocked'}">
+            <span class="method-name">${m.method}</span>
+            <span class="method-status">${m.allowed ? 'Allowed' : 'Blocked'}</span>
+            ${m.dangerous ? '<span class="danger-tag">Dangerous</span>' : ''}
+        </div>
+    `).join('');
+    
+    // Cookies
+    if (data.cookies && data.cookies.length > 0) {
+        document.getElementById('cookies-card').style.display = 'block';
+        document.getElementById('cookies-content').innerHTML = data.cookies.map(c => `
+            <div class="cookie-item">
+                <code class="cookie-name">${c.cookie}</code>
+                <div class="cookie-issues">
+                    ${c.issues.map(i => `<span class="issue-tag">${i}</span>`).join('')}
+                </div>
+            </div>
+        `).join('');
+    } else {
+        document.getElementById('cookies-card').style.display = 'none';
+    }
+    
+    // Recommendations
+    const recContent = document.getElementById('recommendations-content');
+    if (data.recommendations && data.recommendations.length > 0) {
+        recContent.innerHTML = data.recommendations.map(r => `
+            <div class="rec-item ${r.severity.toLowerCase()}">
+                <div class="rec-header">
+                    <span class="severity-badge ${r.severity.toLowerCase()}">${r.severity}</span>
+                    <span class="rec-category">${r.category}</span>
+                </div>
+                <p class="rec-issue">${r.issue}</p>
+                <div class="rec-fix">
+                    <strong>Fix:</strong> ${r.fix}
+                </div>
+            </div>
+        `).join('');
+    } else {
+        recContent.innerHTML = '<p class="empty-message">No recommendations needed. Great security posture!</p>';
+    }
+    
+    // Scroll to results
+    setTimeout(() => {
+        document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+    }, 500);
+}
+
+async function exportReport(format) {
+    if (!currentScanData) return;
+    
+    if (format === 'json') {
+        const blob = new Blob([JSON.stringify(currentScanData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `scan_report_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('JSON report downloaded', 'success');
+    } else if (format === 'csv') {
+        // CSV export via API
+        try {
+            const response = await fetch('/api/export/csv', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(currentScanData)
+            });
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `scan_report_${Date.now()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('CSV report downloaded', 'success');
+        } catch (err) {
+            showToast('Export failed', 'error');
+        }
+    }
+}
+</script>
+{% endblock %}
